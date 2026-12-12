@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Birthday, Saloni</title>
+  <meta name="description" content="A little garden, made just for Saloni.">
+  <meta name="theme-color" content="#040816">
+  <meta property="og:title" content="Happy Birthday, Saloni">
+  <meta property="og:description" content="A little garden, made just for you.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Progressive enhancement: "js" enables the animated start states.
+       If script.js ever fails to run, the failsafe reveals everything after 4s. -->
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      var r = document.documentElement;
+      if (!r.classList.contains('ready')) r.classList.add('failsafe');
+    }, 4000);
+  </script>
+</head>
+
+<body data-scene="hero">
+
+  <!-- Shared SVG paint servers for every lily on the page -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Petal gradients run from the throat (100,105) to the tip (100,2) in each petal's own space -->
+      <linearGradient id="gWhite" gradientUnits="userSpaceOnUse" x1="100" y1="105" x2="100" y2="2">
+        <stop offset="0" stop-color="#dfe6ad"/><stop offset=".14" stop-color="#f6f2d2"/>
+        <stop offset=".4" stop-color="#fffcf3"/><stop offset=".75" stop-color="#ffffff"/><stop offset="1" stop-color="#fbeeea"/>
+      </linearGradient>
+      <linearGradient id="gWhiteBack" gradientUnits="userSpaceOnUse" x1="100" y1="105" x2="100" y2="2">
+        <stop offset="0" stop-color="#bcc98a"/><stop offset=".18" stop-color="#e6e3c6"/>
+        <stop offset=".5" stop-color="#f1ece0"/><stop offset="1" stop-color="#e7dcd6"/>
+      </linearGradient>
+      <linearGradient id="gPink" gradientUnits="userSpaceOnUse" x1="100" y1="105" x2="100" y2="2">
+        <stop offset="0" stop-color="#b8326e"/><stop offset=".18" stop-color="#de6f9c"/>
+        <stop offset=".5" stop-color="#f4a9c6"/><stop offset=".85" stop-color="#fbd3e2"/><stop offset="1" stop-color="#fde9ef"/>
+      </linearGradient>
+      <linearGradient id="gPinkBack" gradientUnits="userSpaceOnUse" x1="100" y1="105" x2="100" y2="2">
+        <stop offset="0" stop-color="#9c2a5d"/><stop offset=".2" stop-color="#c85a88"/>
+        <stop offset=".55" stop-color="#e592b4"/><stop offset="1" stop-color="#f3c1d3"/>
+      </linearGradient>
+      <linearGradient id="gBlush" gradientUnits="userSpaceOnUse" x1="100" y1="105" x2="100" y2="2">
+        <stop offset="0" stop-color="#d9d99a"/><stop offset=".15" stop-color="#f6dcd6"/>
+        <stop offset=".5" stop-color="#fbe2e8"/><stop offset="1" stop-color="#fff0f3"/>
+      </linearGradient>
+      <linearGradient id="gBlushBack" gradientUnits="userSpaceOnUse" x1="100" y1="105" x2="100" y2="2">
+        <stop offset="0" stop-color="#c3c88c"/><stop offset=".2" stop-color="#ecd0cf"/>
+        <stop offset=".55" stop-color="#f3d0da"/><stop offset="1" stop-color="#f8e0e6"/>
+      </linearGradient>
+
+      <!-- Soft glows -->
+      <radialGradient id="haloWhite"><stop offset="0" stop-color="#fff0f6" stop-opacity=".42"/><stop offset=".55" stop-color="#fff0f6" stop-opacity=".1"/><stop offset="1" stop-color="#fff0f6" stop-opacity="0"/></radialGradient>
+      <radialGradient id="haloPink"><stop offset="0" stop-color="#ff9cc0" stop-opacity=".4"/><stop offset=".55" stop-color="#ff9cc0" stop-opacity=".1"/><stop offset="1" stop-color="#ff9cc0" stop-opacity="0"/></radialGradient>
+      <radialGradient id="haloBlush"><stop offset="0" stop-color="#ffc9d8" stop-opacity=".38"/><stop offset=".55" stop-color="#ffc9d8" stop-opacity=".1"/><stop offset="1" stop-color="#ffc9d8" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gThroat"><stop offset="0" stop-color="#fff6b8"/><stop offset=".55" stop-color="#d9e58b" stop-opacity=".75"/><stop offset="1" stop-color="#9fbf6a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gAnther" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f0a653"/><stop offset="1" stop-color="#9b4a18"/></radialGradient>
+
+      <!-- Buds, stems and leaves -->
+      <linearGradient id="gBudWhite" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-92">
+        <stop offset="0" stop-color="#8fae78"/><stop offset=".22" stop-color="#c9d8a8"/><stop offset=".5" stop-color="#f6f3e4"/><stop offset="1" stop-color="#ffffff"/>
+      </linearGradient>
+      <linearGradient id="gBudPink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-92">
+        <stop offset="0" stop-color="#8fae78"/><stop offset=".2" stop-color="#d98aa8"/><stop offset=".6" stop-color="#f2a9c3"/><stop offset="1" stop-color="#fbd5e2"/>
+      </linearGradient>
+      <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#355a42"/><stop offset="1" stop-color="#86ab8b"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Atmosphere -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <main>
+
+    <!-- ============ 1. OPENING ============ -->
+    <header class="hero" id="top" data-scene="hero">
+      <button class="moon" id="moon" type="button" aria-label="The moon. Tap it for shooting stars.">
+        <span class="moon__glow"></span><span class="moon__disc"></span>
+      </button>
+
+      <div class="hero__content">
+        <p class="eyebrow hero__eyebrow">14 December</p>
+        <h1 class="title" aria-label="Happy Birthday, Saloni">
+          <span class="title__line" data-split aria-hidden="true">Happy Birthday,</span>
+          <span class="title__name" data-split aria-hidden="true">Saloniiiii</span>
+        </h1>
+        <p class="subtitle">My pretty little girl<span class="subtitle__small">Sundruu</span></p>
+      </div>
+
+      <div class="garden" aria-hidden="true">
+        <div class="mist mist--a"></div>
+        <div class="mist mist--b"></div>
+        <svg id="heroGarden" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" focusable="false"></svg>
+      </div>
+
+      <a class="scroll-cue" href="#blooms" aria-label="Scroll down to the garden"><span>Scroll</span><i></i></a>
+    </header>
+
+    <!-- ============ 2. BLOOMS ============ -->
+    <section class="section blooms" id="blooms" data-scene="blooms" aria-labelledby="bloomsTitle">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Three little blooms</p>
+          <h2 class="h2" id="bloomsTitle">Every flower has <em>something to say</em></h2>
+          <p class="lede">Tap a lily to see what it whispers.</p>
+        </div>
+
+        <div class="cards">
+          <article class="bloom-card reveal" style="--rd:0s">
+            <button class="bloom-card__btn" type="button" aria-expanded="false" aria-controls="q-grace">
+              <svg class="mini-lily" viewBox="0 0 200 200" data-lily="white" data-seed="11" aria-hidden="true" focusable="false"></svg>
+              <span class="bloom-card__title">Grace</span>
+              <span class="bloom-card__hint">Tap to open</span>
+            </button>
+            <div class="bloom-card__body" id="q-grace">
+              <div class="bloom-card__inner">
+                <p class="greet">Mera sundru.....Pyara Sundruu....</p>
+                <p>You probably don't realise how important you've become to me. Somewhere between our conversations, silly moments, endless talks and everything in between, you became someone whose presence genuinely matters in my life. I might not always express it properly, but I value you, your presence and the place you hold in my life more than you know. I'm genuinely grateful that I got to know you.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="bloom-card reveal" style="--rd:.15s">
+            <button class="bloom-card__btn" type="button" aria-expanded="false" aria-controls="q-joy">
+              <svg class="mini-lily" viewBox="0 0 200 200" data-lily="pink" data-seed="23" aria-hidden="true" focusable="false"></svg>
+              <span class="bloom-card__title">Joy</span>
+              <span class="bloom-card__hint">Tap to open</span>
+            </button>
+            <div class="bloom-card__body" id="q-joy">
+              <div class="bloom-card__inner">
+                <p>Honestly, some of my favourite moments with you are the ones where we're not even doing anything special. Me randomly showing up at your room, our Red Cafe chicken sandwich scenes, spending hours just lying around in your room, talking about absolutely everything and nothing, and somehow never getting bored of each other. Sometimes we don't even need a plan; just being around each other is enough. I don't know if you realise how much these little moments mean to me, but they're the kind of things I wouldn't want to trade for anything.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="bloom-card reveal" style="--rd:.3s">
+            <button class="bloom-card__btn" type="button" aria-expanded="false" aria-controls="q-kindness">
+              <svg class="mini-lily" viewBox="0 0 200 200" data-lily="blush" data-seed="37" aria-hidden="true" focusable="false"></svg>
+              <span class="bloom-card__title">Kindness</span>
+              <span class="bloom-card__hint">Tap to open</span>
+            </button>
+            <div class="bloom-card__body" id="q-kindness">
+              <div class="bloom-card__inner">
+                <p>You've done more for me than I probably acknowledge, and I hope you know that none of it goes unnoticed. Thank you for being there, for putting up with me and for all the little and big things you've done. I also know I can be annoying, irritating and sometimes unnecessarily aggressive. I'm genuinely sorry for the times I've made things difficult for you or hurt you with my behaviour. You don't deserve that. I may not always get things right, but I never want you to doubt how much I care about you. You matter to me, Sundru, more than my words sometimes manage to show.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2b. GYM PHOTO ============
+         A lily is shown first; tapping it reveals assets/gym.jpg. If that file is ever missing,
+         the lily simply stays as a decoration and the caption remains. -->
+    <section class="section gym" id="gym" data-scene="blooms" aria-label="A little surprise photo">
+      <div class="container container--narrow">
+        <figure class="photo photo--gym reveal" id="gymFigure">
+          <button class="photo__frame gym-btn" id="gymBtn" type="button" aria-expanded="false" aria-label="Tap the lily to reveal a photo">
+            <img class="gym-img" src="assets/gym.jpg" alt="Saloni at the gym, headphones on, flexing in front of the mirror" decoding="async" onerror="this.hidden=true;this.closest('.photo').classList.add('no-photo')">
+            <svg class="photo__fallback" viewBox="0 0 200 200" data-lily="pink" data-seed="52" aria-hidden="true" focusable="false"></svg>
+          </button>
+          <figcaption>Kithe dabde?</figcaption>
+          <p class="gym-hint" aria-hidden="true">Tap the lily</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 3. THE LETTER ============ -->
+    <section class="section letter-section" id="letter" data-scene="letter" aria-labelledby="letterTitle">
+      <div class="container container--narrow">
+        <article class="letter reveal">
+          <svg class="sprig sprig--tr" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <path d="M118 4 C 84 22 52 52 10 112" fill="none" stroke="#7c9a7e" stroke-width="1.4" stroke-linecap="round"/>
+            <g fill="#7c9a7e" opacity=".85">
+              <path d="M96 22 C 84 16 76 20 72 30 C 84 34 92 30 96 22Z"/>
+              <path d="M80 40 C 68 34 58 38 54 48 C 66 52 76 48 80 40Z"/>
+              <path d="M62 60 C 50 54 40 58 36 68 C 48 72 58 68 62 60Z"/>
+              <path d="M44 82 C 32 76 22 80 18 90 C 30 94 40 90 44 82Z"/>
+              <path d="M100 34 C 106 46 102 56 92 60 C 88 48 92 38 100 34Z"/>
+              <path d="M82 56 C 88 68 84 78 74 82 C 70 70 74 60 82 56Z"/>
+              <path d="M64 80 C 70 92 66 102 56 106 C 52 94 56 84 64 80Z"/>
+            </g>
+          </svg>
+          <svg class="sprig sprig--bl" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <path d="M118 4 C 84 22 52 52 10 112" fill="none" stroke="#7c9a7e" stroke-width="1.4" stroke-linecap="round"/>
+            <g fill="#7c9a7e" opacity=".85">
+              <path d="M96 22 C 84 16 76 20 72 30 C 84 34 92 30 96 22Z"/>
+              <path d="M80 40 C 68 34 58 38 54 48 C 66 52 76 48 80 40Z"/>
+              <path d="M62 60 C 50 54 40 58 36 68 C 48 72 58 68 62 60Z"/>
+              <path d="M44 82 C 32 76 22 80 18 90 C 30 94 40 90 44 82Z"/>
+              <path d="M100 34 C 106 46 102 56 92 60 C 88 48 92 38 100 34Z"/>
+              <path d="M82 56 C 88 68 84 78 74 82 C 70 70 74 60 82 56Z"/>
+              <path d="M64 80 C 70 92 66 102 56 106 C 52 94 56 84 64 80Z"/>
+            </g>
+          </svg>
+
+          <p class="eyebrow">A little note</p>
+          <h2 class="letter__title" id="letterTitle">To my Chottu, my Sundru, my Salz… ❤️</h2>
+
+          <p class="letter__p reveal">Who would've thought that seeing someone at the gym and sending one random LinkedIn message would lead to all this? I definitely didn't expect it, but I'm really glad it happened.</p>
+          <p class="letter__p reveal">We've come a long way from those first conversations. Somewhere along the way, you became such an important part of my everyday life. From our workouts and watching you make progress, to random rides on my Bullet, cooking rajma, omelettes and chicken, spending nights together and laughing at the most ridiculous things. I don't know how we manage to be such kids around each other, but those are honestly some of the moments I cherish the most.</p>
+          <p class="letter__p reveal">And of course, there's the other side of us. The arguments, the disagreements, the occasional unnecessary drama and both of us getting on each other's nerves. We aren't always easy with each other, but somehow we keep finding our way back and making things right. I know I have my moments, and I'm far from perfect, but I'm glad we've shared all these ups and downs too.</p>
+          <p class="letter__p reveal">I want you to know that I genuinely appreciate you. Not just for the things you do for me, but for the person you are and the difference your presence has made in my life. You might not always realise it, but you matter to me a lot.</p>
+          <p class="letter__p reveal">I hope this year brings you everything you've been working towards. More strength (Kithe dabde?), more progress, more adventures, more laughter, peaceful days and countless reasons to be happy. I hope you keep surprising yourself with what you can achieve, keep being your silly self and never stop doing the things that make you happy.</p>
+          <p class="letter__p reveal">And obviously, since I know how much you love lilies, I couldn't let your birthday pass without making a little garden for you. I wish I could fill your room with them, but for now, here's a little corner of the internet where every flower has something nice to say to you.</p>
+          <p class="letter__closing reveal">Happy Birthday, Saloni ji. Keep blooming, Chottu. 🌷</p>
+          <p class="letter__ps reveal">And one last thing — I'm really, really glad I sent that LinkedIn message.</p>
+          <p class="signature reveal">With lots of love. ❤️</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 4. MAKE A WISH ============ -->
+    <section class="section wish" id="wish" data-scene="wish" aria-labelledby="wishTitle">
+      <div class="container container--narrow wish__inner">
+        <div class="reveal">
+          <p class="eyebrow">One last thing</p>
+          <h2 class="h2" id="wishTitle">Close your eyes, <em>and make a wish.</em></h2>
+          <p class="lede">Think of something lovely. Hold on to it, then press the button.</p>
+        </div>
+
+        <div class="wish__controls reveal" style="--rd:.15s">
+          <label class="wish-field">
+            <span class="sr-only">Your wish (optional). It only appears on your own screen.</span>
+            <input id="wishInput" type="text" maxlength="80" placeholder="Whisper your wish here (optional)" autocomplete="off" enterkeyhint="done">
+          </label>
+          <button class="wish-btn" id="wishBtn" type="button"><span id="wishBtnLabel">Make a Wish</span></button>
+        </div>
+
+        <p class="sr-only" id="wishStatus" role="status" aria-live="polite"></p>
+
+        <div class="wish-reveal" id="wishReveal">
+          <div class="wish-reveal__inner">
+            <svg class="wish-lily" id="wishLily" viewBox="0 0 200 200" aria-hidden="true" focusable="false"></svg>
+            <p class="wish-reveal__kicker">Wish received</p>
+            <h3 class="wish-reveal__title">Your wish is in the garden now.</h3>
+            <p class="wish-reveal__text">Wishes, like lilies, need a little time, a little light and a lot of hope. May yours bloom in the most beautiful way this year.</p>
+            <p class="wish-echo" id="wishEcho" hidden></p>
+            <figure class="photo photo--us">
+              <div class="photo__frame">
+                <img src="assets/us.jpg" alt="An illustration of two people sharing a kiss in warm afternoon light: she wears a fluffy pink jacket and headphones, he wears glasses and an orange jacket." decoding="async" onerror="this.closest('.photo').hidden=true">
+              </div>
+            </figure>
+            <p class="wish-reveal__bday">Happy Birthday, Saloni.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <svg class="footer__lily" viewBox="0 0 200 200" data-lily="white" data-seed="5" data-static="true" aria-hidden="true" focusable="false"></svg>
+    <p>Made with care, just for My SUNDRUUU.</p>
+    <p>From - Jatt!</p>
+    <button class="link-btn" id="replay" type="button">Replay the opening</button>
+  </footer>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
